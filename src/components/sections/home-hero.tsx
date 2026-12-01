@@ -9,10 +9,19 @@ import { Button } from "@/components/ui/button";
 import { dictionaries } from "@/i18n/dictionaries";
 import { useLanguage } from "@/i18n/language-provider";
 import { routes } from "@/lib/routes";
+import type { CmsHomeIntro } from "@/sanity/lib/home-content";
 
-export function HomeHero() {
+export function HomeHero({ intro }: { intro?: CmsHomeIntro | null }) {
   const { language } = useLanguage();
   const dictionary = dictionaries[language];
+  const introTitle =
+    (language === "en" ? intro?.introTitleEn : intro?.introTitle)?.trim() ||
+    dictionary.home.introTitle;
+  const introBody =
+    (language === "en" ? intro?.introBodyEn : intro?.introBody)?.trim() ||
+    dictionary.home.introBody;
+  const [firstLine, ...remainingLines] = introBody.split(/\r?\n/);
+  const description = remainingLines.join("\n").trim();
   const repeatedMarquee = `${dictionary.home.marquee} ✹ ${dictionary.home.marquee} ✹ ${dictionary.home.marquee} ✹ ${dictionary.home.marquee} ✹ ${dictionary.home.marquee} ✹ ${dictionary.home.marquee} ✹ `;
 
   return (
@@ -70,11 +79,16 @@ export function HomeHero() {
 
           <Reveal className="max-w-[622px] md:pt-16" delay={0.12}>
             <div className="max-w-[509px] text-ink">
-              <p className="font-sans text-2xl font-bold leading-8 md:text-[30px] md:leading-[38px]">
-                {dictionary.home.introTitle}
-              </p>
-              <p className="mt-5 font-sans text-xl font-medium leading-7 md:mt-6 md:text-2xl md:leading-[26px]">
-                {dictionary.home.introBody}
+              <h2 className="font-sans text-2xl font-bold leading-8 md:text-[30px] md:leading-[38px]">
+                {introTitle}
+              </h2>
+              {description ? (
+                <p className="mt-4 text-pretty font-sans text-2xl font-semibold leading-tight md:text-[30px]">
+                  {firstLine}
+                </p>
+              ) : null}
+              <p className="mt-5 max-w-[44ch] whitespace-pre-line text-pretty font-sans text-xl font-medium leading-7 md:mt-6 md:text-2xl md:leading-8">
+                {description || introBody}
               </p>
             </div>
             <Button asChild className="mt-10 h-[51px]">

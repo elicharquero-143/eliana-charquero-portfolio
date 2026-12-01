@@ -16,9 +16,22 @@ export const homePage = defineType({
       type: "string",
     }),
     defineField({
+      name: "introTitleEn",
+      title: "Título de introducción en inglés",
+      type: "string",
+    }),
+    defineField({
       name: "introBody",
       title: "Texto de introducción",
       type: "text",
+      description: "Para destacar un titular, escríbelo en la primera línea y empieza la descripción en la siguiente.",
+      rows: 4,
+    }),
+    defineField({
+      name: "introBodyEn",
+      title: "Texto de introducción en inglés",
+      type: "text",
+      description: "Usa la primera línea para el titular y la siguiente para la descripción.",
       rows: 4,
     }),
     defineField({

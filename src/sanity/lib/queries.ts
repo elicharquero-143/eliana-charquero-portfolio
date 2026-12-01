@@ -1,5 +1,15 @@
 import { groq } from "next-sanity";
 
+export const homeIntroQuery = groq`
+  *[_type == "homePage" && !(_id in path("drafts.**")) && !(_id in path("versions.**"))]
+    | order(_updatedAt desc)[0] {
+      introTitle,
+      introTitleEn,
+      introBody,
+      introBodyEn
+    }
+`;
+
 export const featuredProjectsQuery = groq`
   *[_type == "project" && featured == true] | order(year desc) {
     title,

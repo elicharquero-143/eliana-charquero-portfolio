@@ -1,6 +1,13 @@
 import { dictionaries } from "@/i18n/dictionaries";
 import { sanityClient } from "@/sanity/lib/client";
-import { servicesQuery, testimonialsQuery } from "@/sanity/lib/queries";
+import { homeIntroQuery, servicesQuery, testimonialsQuery } from "@/sanity/lib/queries";
+
+export type CmsHomeIntro = {
+  introTitle?: string | null;
+  introTitleEn?: string | null;
+  introBody?: string | null;
+  introBodyEn?: string | null;
+};
 
 export type CmsService = {
   title: string;
@@ -29,6 +36,22 @@ function hasSanityConfig() {
 const sanityFetchOptions = {
   next: { revalidate: 60 },
 } as const;
+
+export async function getHomeIntro() {
+  if (!hasSanityConfig()) {
+    return null;
+  }
+
+  try {
+    return await sanityClient.fetch<CmsHomeIntro | null>(
+      homeIntroQuery,
+      {},
+      sanityFetchOptions,
+    );
+  } catch {
+    return null;
+  }
+}
 
 export async function getServices() {
   if (hasSanityConfig()) {
