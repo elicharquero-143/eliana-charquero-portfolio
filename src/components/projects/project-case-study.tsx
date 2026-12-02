@@ -540,12 +540,13 @@ export function ProjectCaseStudyContent({
   onOpenImage,
   projectTitle,
 }: ProjectCaseStudyContentProps) {
-  const showResults =
+  const hasResultLists =
     hasResults(caseStudy.measuredResults) ||
     hasResults(caseStudy.qualitativeObservations) ||
     hasResults(caseStudy.expectedImpact) ||
-    hasResults(caseStudy.learnings) ||
-    hasText(caseStudy.limitation);
+    hasResults(caseStudy.learnings);
+  const showResults = hasResultLists || hasText(caseStudy.limitation);
+  const showLimitationHeading = hasResultLists || !hasText(caseStudy.resultsTitle);
 
   const narrativeSections = [
     {
@@ -660,7 +661,7 @@ export function ProjectCaseStudyContent({
                 title={caseStudy.resultsTitle || labels.resultsTitle}
               />
             </Reveal>
-            <Reveal className="grid gap-10 md:grid-cols-2">
+            <Reveal className={hasResultLists ? "grid gap-10 md:grid-cols-2" : ""}>
               <ResultList
                 items={caseStudy.measuredResults}
                 title={labels.measuredResultsTitle}
@@ -675,11 +676,13 @@ export function ProjectCaseStudyContent({
               />
               <ResultList items={caseStudy.learnings} title={labels.learningsTitle} />
               {hasText(caseStudy.limitation) ? (
-                <div className="border-t border-ink/15 pt-6">
-                  <h3 className="font-sans text-xl font-bold text-ink">
-                    {labels.limitationTitle}
-                  </h3>
-                  <p className="mt-5 whitespace-pre-line font-sans text-lg leading-8 text-ink/85">
+                <div className={showLimitationHeading ? "border-t border-ink/15 pt-6" : ""}>
+                  {showLimitationHeading ? (
+                    <h3 className="mb-5 font-sans text-xl font-bold text-ink">
+                      {labels.limitationTitle}
+                    </h3>
+                  ) : null}
+                  <p className="whitespace-pre-line font-sans text-lg leading-8 text-ink/85">
                     {caseStudy.limitation}
                   </p>
                 </div>
