@@ -269,7 +269,7 @@ function AiProductSection({
             </Reveal>
           ) : null}
           {maturity.length ? (
-            <Stagger className={`${productDetails.length ? "mt-12" : ""} grid gap-5 md:grid-cols-3`}>
+            <Stagger className={`grid gap-5 ${productDetails.length ? "mt-12" : ""} ${maturity.length === 3 ? "md:grid-cols-3" : maturity.length === 2 ? "md:grid-cols-2" : ""}`}>
               {maturity.map((item) => (
                 <StaggerItem key={item.label}>
                   <article className="h-full rounded-lg border border-ink/15 bg-cream/70 p-6">
