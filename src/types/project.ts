@@ -139,6 +139,8 @@ export type Project = {
   coverImage: string;
   heroImage?: string;
   gallery: string[];
+  galleryArtwork?: Array<{ url: string; width: number; height: number; alt?: string; altEn?: string }>;
+  imageOnlyGallery?: boolean;
   externalLinks?: ProjectLink[];
   caseStudy?: ProjectCaseStudy;
   featured: boolean;

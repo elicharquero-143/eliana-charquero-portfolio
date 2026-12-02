@@ -541,10 +541,24 @@ export const project = defineType({
       options: { hotspot: true },
     }),
     defineField({
+      name: "imageOnlyGallery",
+      title: "Galería sin título visible",
+      description: "Muestra las imágenes en una columna a su proporción original.",
+      type: "boolean",
+      initialValue: false,
+    }),
+    defineField({
       name: "gallery",
       title: "Galería de imágenes",
       type: "array",
-      of: [{ type: "image", options: { hotspot: true } }],
+      of: [{
+        type: "image",
+        options: { hotspot: true },
+        fields: [
+          { name: "alt", title: "Texto alternativo", type: "string" },
+          { name: "altEn", title: "Texto alternativo en inglés", type: "string" },
+        ],
+      }],
     }),
     defineField({
       name: "externalLinks",

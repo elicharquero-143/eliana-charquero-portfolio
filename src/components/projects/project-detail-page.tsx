@@ -164,6 +164,11 @@ export function ProjectDetailPage({ initialProject, slug }: ProjectDetailPagePro
   }
 
   const heroImage = project.heroImage ?? project.coverImage;
+  const imageOnlyGallery = project.imageOnlyGallery === true;
+  const galleryArtwork = imageOnlyGallery ? project.galleryArtwork : undefined;
+  const activeArtwork = galleryArtwork?.find((item) => item.url === activeImage);
+  const artworkAlt = (item: NonNullable<typeof galleryArtwork>[number] | undefined, index: number) =>
+    (language === "en" ? item?.altEn || item?.alt : item?.alt) || `${project.title} ${index + 1}`;
   const detailTags = (
     showCaseStudy
       ? [project.category.title, ...project.tools]
@@ -219,7 +224,7 @@ export function ProjectDetailPage({ initialProject, slug }: ProjectDetailPagePro
               ))}
             </div>
 
-            <p className="mt-8 max-w-[760px] text-pretty font-sans text-lg leading-8 text-ink">
+            <p className={`mt-8 max-w-[760px] text-pretty font-sans text-lg leading-8 text-ink ${imageOnlyGallery ? "whitespace-pre-line" : ""}`}>
               {project.description}
             </p>
 
@@ -300,33 +305,40 @@ export function ProjectDetailPage({ initialProject, slug }: ProjectDetailPagePro
         <section className="bg-cream px-5 py-16 md:px-[68px] md:py-[96px]">
           <div className="home-scale">
             <Reveal>
-              <h2 className="font-sans text-[30px] font-bold leading-[38px] text-ink">
+              <h2 className={imageOnlyGallery ? "sr-only" : "font-sans text-[30px] font-bold leading-[38px] text-ink"}>
                 {content.galleryTitle}
               </h2>
             </Reveal>
-            <Stagger className="mt-8 grid gap-5 md:grid-cols-2">
-              {galleryImages.map((image, index) => (
-                <StaggerItem
-                  className="relative aspect-[1.35] overflow-hidden rounded-xl bg-white"
-                  key={`${image}-${index}`}
-                >
-                  <button
-                    aria-label={`${lightboxLabels.view}: ${project.title} ${index + 1}`}
-                    className="group h-full w-full cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
-                    onClick={() => openLightbox(image)}
-                    type="button"
+            <Stagger className={imageOnlyGallery ? "mx-auto grid max-w-[1000px] gap-8" : "mt-8 grid gap-5 md:grid-cols-2"}>
+              {galleryImages.map((image, index) => {
+                const artwork = galleryArtwork?.find((item) => item.url === image);
+                const dimensions = artwork?.width && artwork.height
+                  ? { width: artwork.width, height: artwork.height }
+                  : undefined;
+                const alt = artworkAlt(artwork, index);
+                return (
+                  <StaggerItem
+                    className={`relative overflow-hidden rounded-xl bg-white ${dimensions ? "" : "aspect-[1.35]"}`}
+                    key={`${image}-${index}`}
                   >
-                    <Image
-                      alt={`${project.title} ${index + 1}`}
-                      className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
-                      fill
-                      sizes="(min-width: 768px) 50vw, 100vw"
-                      src={image}
-                    />
-                    <span className="pointer-events-none absolute inset-0 bg-ink/0 transition-colors duration-300 group-hover:bg-ink/10" />
-                  </button>
-                </StaggerItem>
-              ))}
+                    <button
+                      aria-label={`${lightboxLabels.view}: ${alt}`}
+                      className="group block h-full w-full cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+                      onClick={() => openLightbox(image)}
+                      type="button"
+                    >
+                      <Image
+                        alt={alt}
+                        className={dimensions ? "h-auto w-full" : "h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"}
+                        {...(dimensions ?? { fill: true })}
+                        sizes={imageOnlyGallery ? "(min-width: 1140px) 1000px, 100vw" : "(min-width: 768px) 50vw, 100vw"}
+                        src={image}
+                      />
+                      <span className="pointer-events-none absolute inset-0 bg-ink/0 transition-colors duration-300 group-hover:bg-ink/10" />
+                    </button>
+                  </StaggerItem>
+                );
+              })}
             </Stagger>
           </div>
         </section>
@@ -367,13 +379,14 @@ export function ProjectDetailPage({ initialProject, slug }: ProjectDetailPagePro
 
           <div className="relative h-full max-h-[88vh] w-full max-w-[1280px]">
             <Image
-              alt={`${project.title} ${(activeImageIndex ?? 0) + 1}`}
+              alt={artworkAlt(activeArtwork, activeImageIndex ?? 0)}
               className="object-contain"
               fill
               onClick={(event) => event.stopPropagation()}
               priority
               sizes="100vw"
               src={activeImage}
+              unoptimized={Boolean(activeArtwork)}
             />
           </div>
 

@@ -49,6 +49,14 @@ export const projectBySlugQuery = groq`
     "coverImage": coverImage.asset->url,
     "heroImage": heroImage.asset->url,
     "gallery": gallery[].asset->url,
+    imageOnlyGallery,
+    "galleryArtwork": select(imageOnlyGallery == true => gallery[defined(asset->url)][]{
+      "url": asset->url,
+      "width": asset->metadata.dimensions.width,
+      "height": asset->metadata.dimensions.height,
+      alt,
+      altEn
+    }),
     externalLinks[]{label, labelEn, href},
     caseStudy{
       enabled,
