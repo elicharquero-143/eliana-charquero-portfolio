@@ -124,6 +124,7 @@ export function hasCaseStudyContent(caseStudy?: ProjectCaseStudy) {
         hasAiProcess(caseStudy.aiProcess) ||
         hasAiProduct(caseStudy.aiProduct) ||
         hasResults(caseStudy.measuredResults) ||
+        hasMedia(caseStudy.resultsMedia) ||
         hasResults(caseStudy.qualitativeObservations) ||
         hasResults(caseStudy.expectedImpact) ||
         hasResults(caseStudy.learnings) ||
@@ -313,6 +314,7 @@ export function getCaseStudyImages(caseStudy?: ProjectCaseStudy) {
     ...sectionImages(caseStudy.research),
     ...sectionImages(caseStudy.decisions),
     ...sectionImages(caseStudy.solution),
+    ...(caseStudy.resultsMedia ?? []),
   ].filter((item) => item.url);
 }
 
@@ -548,7 +550,8 @@ export function ProjectCaseStudyContent({
     hasResults(caseStudy.qualitativeObservations) ||
     hasResults(caseStudy.expectedImpact) ||
     hasResults(caseStudy.learnings);
-  const showResults = hasResultLists || hasText(caseStudy.limitation);
+  const hasResultsMedia = hasMedia(caseStudy.resultsMedia);
+  const showResults = hasResultLists || hasResultsMedia || hasText(caseStudy.limitation);
   const showLimitationHeading = hasResultLists || !hasText(caseStudy.resultsTitle);
 
   const narrativeSections = [
@@ -688,6 +691,16 @@ export function ProjectCaseStudyContent({
                   <p className={showLimitationHeading ? "whitespace-pre-line font-sans text-lg leading-8 text-ink/85" : narrativeTextClass}>
                     {caseStudy.limitation}
                   </p>
+                </div>
+              ) : null}
+              {hasResultsMedia ? (
+                <div className="md:col-span-2">
+                  <StoryMediaGrid
+                    media={caseStudy.resultsMedia}
+                    onOpenImage={onOpenImage}
+                    projectTitle={projectTitle}
+                    viewImage={labels.viewImage}
+                  />
                 </div>
               ) : null}
             </Reveal>

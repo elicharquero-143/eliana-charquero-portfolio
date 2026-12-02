@@ -217,6 +217,7 @@ function localizeCaseStudy(
       caseStudy.limitationEn,
     ),
     measuredResults: localizeResultItems(caseStudy.measuredResults, language),
+    resultsMedia: localizeStoryMedia(caseStudy.resultsMedia, language),
     qualitativeObservations: localizeResultItems(
       caseStudy.qualitativeObservations,
       language,

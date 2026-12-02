@@ -189,6 +189,16 @@ export const projectBySlugQuery = groq`
         responsiblePractices[]{_key, text, textEn}
       },
       measuredResults[]{_key, text, textEn},
+      resultsMedia[]{
+        _key,
+        alt,
+        altEn,
+        caption,
+        captionEn,
+        "url": image.asset->url,
+        "width": image.asset->metadata.dimensions.width,
+        "height": image.asset->metadata.dimensions.height
+      },
       qualitativeObservations[]{_key, text, textEn},
       expectedImpact[]{_key, text, textEn},
       learnings[]{_key, text, textEn},

@@ -466,6 +466,12 @@ export const project = defineType({
           of: [resultItem],
         }),
         defineField({
+          name: "resultsMedia",
+          title: "Imágenes de resultados y validación",
+          type: "array",
+          of: [storyMedia],
+        }),
+        defineField({
           name: "qualitativeObservations",
           title: "Observaciones cualitativas",
           type: "array",

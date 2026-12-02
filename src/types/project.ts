@@ -115,6 +115,7 @@ export type ProjectCaseStudy = {
   aiProcess?: ProjectAiProcess;
   aiProduct?: ProjectAiProduct;
   measuredResults?: ProjectResultItem[];
+  resultsMedia?: ProjectStoryMedia[];
   qualitativeObservations?: ProjectResultItem[];
   expectedImpact?: ProjectResultItem[];
   learnings?: ProjectResultItem[];
