@@ -50,10 +50,7 @@ export const dictionaries = {
     },
     projectPage: {
       eyebrow: "TRABAJOS",
-      title: "Mis trabajos",
-      intro:
-        "Una selección de proyectos de identidad, producto digital e ilustración donde estrategia visual y experiencia se encuentran.",
-      scrollHint: "Desliza para explorar",
+      title: "Proyectos en los que trabajé",
       viewProject: "Ver proyecto",
       backToProjects: "Volver a proyectos",
       projectInfo: "Información del proyecto",
@@ -97,10 +94,11 @@ export const dictionaries = {
         "Este proyecto todavía no está disponible o cambió de ubicación.",
     },
     about: {
-      eyebrow: "ESTRATEGIA & DISEÑO",
-      title: "Sobre mí.",
-      intro:
-        "Soy una diseñadora apasionada por crear experiencias que conecten lo emocional con lo funcional. Actualmente profundizando en la intersección del diseño y la innovación estratégica.",
+      title: "SOBRE MÍ",
+      intro: [
+        "Diseño productos, servicios y experiencias que buscan ser claros, útiles y cercanos.",
+        "Actualmente profundizo en diseño estratégico e innovación. En mi proceso uso herramientas de IA para explorar alternativas y prototipar ideas, y aplico mi criterio de diseño para decidir cuáles vale la pena desarrollar.",
+      ],
       missionTitle: "Misión y Enfoque",
       missionParagraphs: [
         "Como diseñadora visual y de experiencias, mi trabajo se centra en transformar problemas complejos en soluciones visualmente potentes y centradas en el usuario. Mi formación en Diseño Gráfico me dio las herramientas estéticas, pero mi curiosidad me llevó al mundo del UX/UI y la innovación estratégica.",
@@ -422,10 +420,7 @@ export const dictionaries = {
     },
     projectPage: {
       eyebrow: "WORK",
-      title: "My work",
-      intro:
-        "A selection of identity, digital product, and illustration projects where visual strategy and experience meet.",
-      scrollHint: "Scroll to explore",
+      title: "Projects I’ve worked on",
       viewProject: "View project",
       backToProjects: "Back to projects",
       projectInfo: "Project information",
@@ -469,10 +464,11 @@ export const dictionaries = {
         "This project is not available yet or has moved to another location.",
     },
     about: {
-      eyebrow: "STRATEGY & DESIGN",
-      title: "About me.",
-      intro:
-        "I’m a designer passionate about creating experiences that connect the emotional with the functional. I’m currently deepening my work at the intersection of design and strategic innovation.",
+      title: "ABOUT ME",
+      intro: [
+        "I design products, services, and experiences with the aim of making them clear, useful, and approachable.",
+        "I’m currently deepening my practice in strategic design and innovation. I use AI tools to explore alternatives and prototype ideas, and I rely on my design judgment to decide which ones are worth developing.",
+      ],
       missionTitle: "Mission and Approach",
       missionParagraphs: [
         "As a visual and experience designer, my work focuses on transforming complex problems into visually powerful, user-centered solutions. My background in Graphic Design gave me aesthetic tools, while curiosity led me into UX/UI and strategic innovation.",

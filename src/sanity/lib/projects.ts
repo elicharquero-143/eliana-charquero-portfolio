@@ -2,7 +2,6 @@ import { dictionaries } from "@/i18n/dictionaries";
 import { sanityClient } from "@/sanity/lib/client";
 import {
   allProjectsQuery,
-  featuredProjectsQuery,
   projectBySlugQuery,
   projectSlugsQuery,
 } from "@/sanity/lib/queries";
@@ -63,12 +62,22 @@ export async function getProjects() {
   return projects.length > 0 ? projects : [...fallbackProjects];
 }
 
-export async function getFeaturedProjects() {
-  const projects = await fetchSanityProjects(featuredProjectsQuery);
+export function selectFeaturedProjects(
+  projects: Project[],
+  configuredSlugs?: Array<string | null> | null,
+) {
+  const bySlug = new Map(projects.map((project) => [project.slug, project]));
+  const preferredSlugs = configuredSlugs?.length
+    ? configuredSlugs
+    : ["florecer-app", "guia", "chatbot"];
 
-  return projects.length > 0
-    ? projects
-    : fallbackProjects.filter((project) => project.featured);
+  return [
+    ...preferredSlugs.map((slug) => (slug ? bySlug.get(slug) : undefined)),
+    ...projects.filter((project) => project.featured),
+  ]
+    .filter((project): project is Project => Boolean(project))
+    .filter((project, index, candidates) => candidates.indexOf(project) === index)
+    .slice(0, 3);
 }
 
 export async function getProjectBySlug(slug: string) {

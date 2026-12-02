@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
@@ -38,27 +37,11 @@ export function ProjectsPage({ initialProjects }: ProjectsPageProps) {
           width={176}
         />
         <div className="home-scale">
-          <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-[820px]">
-              <Reveal y={18}>
-                <p className="font-sans text-lg leading-7 text-muted">
-                  {content.eyebrow}
-                </p>
-                <h1 className="mt-3 font-serif text-[56px] font-normal leading-[0.92] text-ink sm:text-[76px] md:text-[128px]">
-                  {content.title}
-                </h1>
-              </Reveal>
-              <Reveal delay={0.08} y={18}>
-                <p className="mt-6 max-w-[620px] text-pretty font-sans text-lg leading-7 text-ink">
-                  {content.intro}
-                </p>
-              </Reveal>
-            </div>
-            <Reveal className="flex items-center gap-3 font-sans text-sm font-bold uppercase tracking-[0.14em] text-muted" delay={0.14}>
-              <span>{content.scrollHint}</span>
-              <ArrowRight aria-hidden className="size-5" />
-            </Reveal>
-          </div>
+          <Reveal className="relative max-w-[960px] md:mr-40" y={18}>
+            <h1 className="text-pretty font-serif text-[44px] font-normal leading-none text-ink sm:text-[64px] lg:text-[88px]">
+              {content.title}
+            </h1>
+          </Reveal>
 
           <Stagger className="mt-10 flex snap-x gap-4 overflow-x-auto pb-8 [scrollbar-width:thin] md:mt-12 md:gap-6">
             {localizedProjects.map((project) => (

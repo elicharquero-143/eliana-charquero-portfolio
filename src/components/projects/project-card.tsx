@@ -46,7 +46,8 @@ function ProjectImage({ ctaLabel = "Ver proyecto", project, variant }: ProjectIm
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-xl bg-white",
+        "relative overflow-hidden bg-white",
+        variant === "static" ? "rounded-lg" : "rounded-xl",
         variant === "carousel" ? "aspect-[0.92] sm:aspect-[1.45]" : "aspect-square",
       )}
     >
@@ -58,7 +59,11 @@ function ProjectImage({ ctaLabel = "Ver proyecto", project, variant }: ProjectIm
             "transition-transform duration-500 group-hover:scale-[1.04]",
         )}
         fill
-        sizes={variant === "carousel" ? "680px" : "326px"}
+        sizes={
+          variant === "static"
+            ? "(min-width: 1440px) 430px, (min-width: 768px) 33vw, 100vw"
+            : variant === "carousel" ? "680px" : "326px"
+        }
         src={project.coverImage}
       />
       {variant === "grid" ? (
@@ -92,13 +97,13 @@ type ProjectCaptionProps = {
 
 function ProjectCaption({ project, variant }: ProjectCaptionProps) {
   return (
-    <div className={variant === "carousel" ? "mt-5" : "mt-7"}>
+    <div className={variant === "static" ? "mt-3" : variant === "carousel" ? "mt-5" : "mt-7"}>
       <h3
         className={cn(
           "font-sans font-medium text-ink",
           variant === "carousel"
             ? "text-2xl font-bold uppercase leading-8 sm:text-3xl sm:leading-9"
-            : "text-2xl leading-[26px]",
+            : variant === "static" ? "text-xl font-semibold leading-7" : "text-2xl leading-[26px]",
         )}
       >
         {project.title}
@@ -108,7 +113,7 @@ function ProjectCaption({ project, variant }: ProjectCaptionProps) {
           "mt-1 font-sans text-muted",
           variant === "carousel"
             ? "text-sm font-bold uppercase tracking-[0.08em] leading-5 sm:text-base sm:leading-6"
-            : "text-lg leading-7",
+            : variant === "static" ? "text-sm leading-5 text-ink/80" : "text-lg leading-7",
         )}
       >
         {project.category.title}

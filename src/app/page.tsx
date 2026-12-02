@@ -1,12 +1,12 @@
 import { HomePage } from "@/components/sections/home-page";
 import { getHomeIntro, getServices, getTestimonials } from "@/sanity/lib/home-content";
-import { getFeaturedProjects } from "@/sanity/lib/projects";
+import { getProjects, selectFeaturedProjects } from "@/sanity/lib/projects";
 
 export const revalidate = 60;
 
 export default async function Page() {
-  const [featuredProjects, services, testimonials, intro] = await Promise.all([
-    getFeaturedProjects(),
+  const [projects, services, testimonials, intro] = await Promise.all([
+    getProjects(),
     getServices(),
     getTestimonials(),
     getHomeIntro(),
@@ -14,7 +14,7 @@ export default async function Page() {
 
   return (
     <HomePage
-      featuredProjects={featuredProjects}
+      featuredProjects={selectFeaturedProjects(projects, intro?.featuredProjectSlugs)}
       intro={intro}
       services={services}
       testimonials={testimonials}

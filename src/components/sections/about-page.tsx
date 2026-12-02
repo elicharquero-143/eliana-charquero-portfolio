@@ -50,13 +50,12 @@ export function AboutPage() {
             width={201}
           />
           <Reveal className="relative z-10 max-w-[662px]" y={18}>
-            <p className="font-sans text-lg leading-7 text-muted">
-              {about.eyebrow}
-            </p>
-            <h1 className="display-title mt-3 text-ink">{about.title}</h1>
-            <p className="mt-5 max-w-[536px] text-pretty font-sans text-lg leading-7 text-ink">
-              {about.intro}
-            </p>
+            <h1 className="display-title text-ink">{about.title}</h1>
+            <div className="mt-5 max-w-[536px] space-y-4 text-pretty font-sans text-lg leading-7 text-ink">
+              {about.intro.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
           </Reveal>
         </div>
       </section>

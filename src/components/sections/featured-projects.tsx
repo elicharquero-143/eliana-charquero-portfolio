@@ -24,14 +24,14 @@ export function FeaturedProjects({ initialProjects }: FeaturedProjectsProps) {
   const localizedProjects = localizeProjects(projects, language);
 
   return (
-    <section className="bg-lavender py-16 md:py-[60px]">
-      <div className="home-scale flex min-h-[582px] flex-col items-center px-6">
+    <section id="trabajos-destacados" className="bg-lavender py-16 md:py-[72px]">
+      <div className="home-scale flex flex-col items-center px-5 sm:px-8">
         <Reveal>
-          <h2 className="section-heading text-center text-white">
-          {dictionary.home.featuredTitle}
+          <h2 className="section-heading text-center text-ink">
+            {dictionary.home.featuredTitle}
           </h2>
         </Reveal>
-        <Stagger className="mt-10 grid w-full max-w-[1160px] gap-x-12 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+        <Stagger className="mt-9 grid w-full max-w-[1320px] gap-x-4 gap-y-8 md:mt-12 md:grid-cols-3">
           {localizedProjects.map((project) => (
             <StaggerItem key={project.slug}>
               <ProjectCard project={project} variant="static" />

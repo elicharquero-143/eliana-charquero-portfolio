@@ -9,6 +9,10 @@ export type CmsHomeIntro = {
   introBodyEn?: string | null;
 };
 
+type CmsHomeContent = CmsHomeIntro & {
+  featuredProjectSlugs?: Array<string | null> | null;
+};
+
 export type CmsService = {
   title: string;
   slug: string;
@@ -43,7 +47,7 @@ export async function getHomeIntro() {
   }
 
   try {
-    return await sanityClient.fetch<CmsHomeIntro | null>(
+    return await sanityClient.fetch<CmsHomeContent | null>(
       homeIntroQuery,
       {},
       sanityFetchOptions,

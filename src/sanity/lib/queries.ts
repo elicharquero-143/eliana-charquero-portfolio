@@ -6,30 +6,9 @@ export const homeIntroQuery = groq`
       introTitle,
       introTitleEn,
       introBody,
-      introBodyEn
+      introBodyEn,
+      "featuredProjectSlugs": featuredProjects[]->slug.current
     }
-`;
-
-export const featuredProjectsQuery = groq`
-  *[_type == "project" && featured == true] | order(year desc) {
-    title,
-    titleEn,
-    "slug": slug.current,
-    year,
-    description,
-    descriptionEn,
-    role,
-    roleEn,
-    services,
-    servicesEn,
-    tools,
-    "coverImage": coverImage.asset->url,
-    "heroImage": heroImage.asset->url,
-    "gallery": gallery[].asset->url,
-    externalLinks[]{label, labelEn, href},
-    featured,
-    category->{title, titleEn, "slug": slug.current, description, descriptionEn}
-  }
 `;
 
 export const allProjectsQuery = groq`
