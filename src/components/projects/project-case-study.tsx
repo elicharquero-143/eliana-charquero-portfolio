@@ -53,6 +53,9 @@ function hasText(value?: string) {
   return Boolean(value?.trim());
 }
 
+const narrativeTextClass =
+  "max-w-[820px] whitespace-pre-line text-pretty font-sans text-xl leading-9 text-ink md:text-2xl md:leading-10";
+
 function hasMedia(media?: ProjectStoryMedia[]) {
   return Boolean(media?.some((item) => item.url));
 }
@@ -172,7 +175,7 @@ function AiProcessSection({
         <div>
           {hasText(process.intro) ? (
             <Reveal>
-              <p className="max-w-[820px] whitespace-pre-line text-pretty font-sans text-xl leading-9 text-ink md:text-2xl md:leading-10">
+              <p className={narrativeTextClass}>
                 {process.intro}
               </p>
             </Reveal>
@@ -472,7 +475,7 @@ function NarrativeSection({
         <div>
           {hasText(section?.intro) ? (
             <Reveal>
-              <p className="max-w-[820px] whitespace-pre-line text-pretty font-sans text-xl leading-9 text-ink md:text-2xl md:leading-10">
+              <p className={narrativeTextClass}>
                 {section?.intro}
               </p>
             </Reveal>
@@ -682,7 +685,7 @@ export function ProjectCaseStudyContent({
                       {labels.limitationTitle}
                     </h3>
                   ) : null}
-                  <p className="whitespace-pre-line font-sans text-lg leading-8 text-ink/85">
+                  <p className={showLimitationHeading ? "whitespace-pre-line font-sans text-lg leading-8 text-ink/85" : narrativeTextClass}>
                     {caseStudy.limitation}
                   </p>
                 </div>
